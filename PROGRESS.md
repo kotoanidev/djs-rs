@@ -158,7 +158,7 @@ Before plan item 5 (the README), in stages (D-393):
 ## Done
 - 2026-11-10: Owner decisions D-001 … D-075 in `docs/DECISIONS.md`; Claude defaults C-001 …
   C-036 (reviewable) in the same file.
-- Toolchains (rustup): stable 1.99.1, 1.85, 1.89 (MSRV, D-031).
+- Toolchains (rustup): stable, 1.89 (MSRV, D-031); 1.85 and 1.100.0 removed 2026-11-29.
 - Phase 0: foundation docs, public repo https://github.com/kotoanidev/djs-rs, 9-crate workspace,
   lints, CI (fmt, clippy all/no-default features, tests ×3 OS, rustdoc -D warnings, MSRV 1.89,
   cargo-deny) — all green.
