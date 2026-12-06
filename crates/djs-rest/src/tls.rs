@@ -7,6 +7,10 @@ use std::sync::Arc;
 /// The rustls configuration of the HTTPS connector: the ring crypto provider passed
 /// explicitly (D-035/D-036) and the trust anchors of [`root_store`]. ALPN is left to the
 /// connector builder, which offers HTTP/2 and HTTP/1.1.
+#[expect(
+    deprecated,
+    reason = "ring stays the provider (D-027, D-413); rustls 0.23.48 deprecated it for lacking post-quantum key exchange"
+)]
 pub(crate) fn client_config() -> rustls::ClientConfig {
     rustls::ClientConfig::builder_with_provider(Arc::new(rustls::crypto::ring::default_provider()))
         .with_safe_default_protocol_versions()

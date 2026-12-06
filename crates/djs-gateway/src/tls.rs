@@ -9,6 +9,10 @@ use tokio_websockets::Connector;
 /// The ring crypto provider is passed explicitly (D-035/D-036) instead of relying on rustls'
 /// process-level default, which panics when an application enables several providers. Trust
 /// anchors come from [`root_store`].
+#[expect(
+    deprecated,
+    reason = "ring stays the provider (D-027, D-413); rustls 0.23.48 deprecated it for lacking post-quantum key exchange"
+)]
 pub(crate) fn connector() -> Connector {
     let roots = root_store();
     let config = rustls::ClientConfig::builder_with_provider(Arc::new(

@@ -3705,6 +3705,17 @@ and why.
   8.23.1), not dismiss the alert. `docs/VS_NODE.md` was measured with 8.22.2 and is not
   re-measured for it.
 
+### D-413 — ring stays the rustls provider after rustls 0.23.48 deprecated it (2026-12-06)
+- **Context:** Dependabot's PR #7 (bytes, http, hyper, rustls, zstd) failed clippy: rustls
+  0.23.48 deprecates `rustls::crypto::ring::default_provider` ("no support for post-quantum
+  algorithms"), which djs-gateway, djs-rest and djs-voice pass explicitly (D-027, D-035).
+  Discord does not require post-quantum key exchange; connections are unchanged, and
+  dependents do not see a dependency's deprecation warnings.
+- **Answer (owner):** keep ring: each of the three functions expects the `deprecated` lint
+  with that reason, and PR #7's lockfile is taken on main in the same commit.
+- Rejected: aws-lc-rs as the default (reverses D-027; a C toolchain/cmake on some
+  platforms, larger builds); holding rustls at 0.23.46 (misses its future fixes).
+
 ---
 
 ## Defaults chosen by Claude (reviewable)
@@ -6060,6 +6071,9 @@ garbage (±1.0 for a frame). Measured with the listeners' side decoded by libopu
   stall the player catches up with but also a real gap it bursts after (`LATE`, 100 ms).
 
 ## Open questions (to ask the owner when relevant)
+
+- **aws-lc-rs instead of ring (D-413):** ask again when rustls 0.24 drops or demotes ring, or
+  when post-quantum key exchange matters for the Discord connections.
 
 - **Drop the D-328 advisory ignores when `davey` updates (Phase 10):** once a `davey`
   release depends on openmls 0.9 (or later), update it (ask the owner: openmls 0.9 needs
