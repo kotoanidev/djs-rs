@@ -56,8 +56,8 @@ in CI, the Cloudflare Workers example, both live-tested; measured in `docs/PERFO
 **CI fix, 2026-12-06:** cargo-deny's new RUSTSEC-2026-0620 (`curve25519-dalek` 4.1.3) is
 ignored with its reason (D-411), the yanked `pin-project-lite` 0.2.17 updated to 0.2.19; the
 macOS-flaky voice gap check runs again on a gap (C-144).
-Dependabot's PR #6 (bytes, hyper, zstd) needs a rebase onto it; PR #5 (`ed25519-dalek` 3.0)
-waits (D-411).
+Dependabot's PR #6 (bytes, hyper, zstd): rebased onto it, merged once CI is green; PR #5
+(`ed25519-dalek` 3.0) closed (D-411).
 **Next:** the current plan's items 4–5 below.
 
 ## Phase 11 — done (issue #3: HTTP interactions and wasm32, D-393–D-396)
@@ -958,5 +958,3 @@ fields with `Deref` to `new`). Steps:
 
 ## Blocked on the owner
 - Nothing. Phase 11 is decided (D-393–D-396); Dependabot's PR #2 is merged (f80551c).
-- Dependabot's PR #5 (`ed25519-dalek` 3.0): close it or keep it open until `davey` moves
-  (D-411)?

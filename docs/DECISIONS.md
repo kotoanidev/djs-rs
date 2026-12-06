@@ -3694,6 +3694,8 @@ and why.
   `davey`/openmls move to `ed25519-dalek` 3 (curve25519-dalek 5.1).
 - Rejected for now: djs-rs moving to `ed25519-dalek` 3.0 (Dependabot's PR #5), which still
   leaves 4.1.3 under `davey` and puts two `curve25519-dalek` versions in the tree.
+- **PRs (owner):** PR #5 is closed with that reason (its `curve25519-dalek` 5.0.0 is
+  affected too); PR #6 (bytes, hyper, zstd) is rebased by Dependabot and merged once green.
 
 ---
 
