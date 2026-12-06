@@ -54,7 +54,8 @@ in CI, the Cloudflare Workers example, both live-tested; measured in `docs/PERFO
 **Released: `0.1.0-alpha.2`, 2026-11-22** (D-410, C-143): the ten crates on crates.io (from
 `39aa6bd`, CI green), tag `v0.1.0-alpha.2`, GitHub Release (pre-release).
 **CI fix, 2026-12-06:** cargo-deny's new RUSTSEC-2026-0620 (`curve25519-dalek` 4.1.3) is
-ignored with its reason (D-411); the macOS-flaky voice gap check runs again on a gap (C-144).
+ignored with its reason (D-411), the yanked `pin-project-lite` 0.2.17 updated to 0.2.19; the
+macOS-flaky voice gap check runs again on a gap (C-144).
 Dependabot's PR #6 (bytes, hyper, zstd) needs a rebase onto it; PR #5 (`ed25519-dalek` 3.0)
 waits (D-411).
 **Next:** the current plan's items 4–5 below.
