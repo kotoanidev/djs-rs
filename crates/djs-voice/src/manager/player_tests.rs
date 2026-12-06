@@ -410,8 +410,8 @@ async fn joining_again_changes_the_bitrate() {
 
 /// More time than this between two packets is a gap in the audio: a seek without filler
 /// made 67 ms (C-127). Packets 20 ms apart can arrive up to about 36 ms apart where timers
-/// tick every 15.6 ms (Windows), and a shared macOS CI runner once delayed one to 52 ms
-/// with nothing changed (C-133).
+/// tick every 15.6 ms (Windows). A shared macOS CI runner delayed some to 52 and 69 ms with
+/// nothing changed (C-133), so the test runs again where it sees one (C-144).
 const GAP: u128 = 60;
 
 /// The sent audio decoded in order: the left channel, and when each packet arrived.
@@ -481,6 +481,20 @@ impl Capture {
 
 #[tokio::test]
 async fn volume_changes_pauses_and_seeks_make_no_click() {
+    // A gap the player makes is there each time; a stalled runner is not (C-144).
+    let mut gaps = Vec::new();
+    for _ in 0..3 {
+        match smooth_changes().await {
+            Ok(()) => return,
+            Err(gap) => gaps.push(gap),
+        }
+    }
+    panic!("{gaps:?} ms between two packets");
+}
+
+/// The changes of [`volume_changes_pauses_and_seeks_make_no_click`]; the gap where there
+/// was one over [`GAP`] between two packets.
+async fn smooth_changes() -> Result<(), u128> {
     let mock = Mock::new().await;
     let (manager, mut commands) = manager();
     let (call, _events, _server) = joined(&manager, &mut commands, &mock).await;
@@ -517,7 +531,9 @@ async fn volume_changes_pauses_and_seeks_make_no_click() {
     let changes = capture.roughness(30, end);
     assert!(changes < own * 2.0, "{changes} against its own {own}");
     let gap = capture.longest_gap(resumed);
-    assert!(gap < GAP, "{gap} ms between two packets");
+    if gap >= GAP {
+        return Err(gap);
+    }
     track.stop().unwrap();
 
     // A file sought: the old place fades out, the new one fades in, without a gap.
@@ -542,7 +558,9 @@ async fn volume_changes_pauses_and_seeks_make_no_click() {
     let sought = capture.roughness(16, end);
     assert!(sought < own * 2.0, "{sought} against its own {own}");
     let gap = capture.longest_gap(1);
-    assert!(gap < GAP, "{gap} ms between two packets");
+    if gap >= GAP {
+        return Err(gap);
+    }
     // At its level right after the fade in, and when its packets go as they are again: a
     // decoder started from one packet was far too quiet for 100 ms (C-127).
     let faded = capture.below(16, level * 0.5);
@@ -559,4 +577,5 @@ async fn volume_changes_pauses_and_seeks_make_no_click() {
     assert!(halved < own * 2.0, "{halved} against its own {own}");
     assert!(capture.holds(lower + 2, after, level * 0.5));
     std::fs::remove_dir_all(&dir).unwrap();
+    Ok(())
 }

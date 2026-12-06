@@ -3682,6 +3682,19 @@ and why.
   dependency order), the next version is `0.1.0-alpha.2`; the `gateway` feature's break
   for `default-features = false` users is called out in the notes.
 
+### D-411 — RUSTSEC-2026-0620 (`curve25519-dalek` 4.1.3) is ignored, with its reason (2026-12-06)
+- **Context:** cargo-deny failed on main and on Dependabot's PR #6: the AVX-512 backend of
+  `curve25519-dalek` 1.1.0–5.0.0 can compute a wrong scalar multiplication on an
+  attacker-chosen point; 5.1.0 fixes it. The workspace has 4.1.3, through `ed25519-dalek`
+  2.2 (djs-rs's `http-interactions`, and openmls under `davey`) and `x25519-dalek` 2.0
+  (`hpke-rs`); all ask for `^4`, so no compatible update removes it. In 4.x that backend is
+  only chosen on nightly, on a CPU with `avx512ifma` and `avx512vl`; for Ed25519 the worst
+  case is a valid signature refused, never a forged one accepted (`x25519` is unaffected).
+- **Answer (owner):** ignore it in `deny.toml` with that reason, as D-328. It goes when
+  `davey`/openmls move to `ed25519-dalek` 3 (curve25519-dalek 5.1).
+- Rejected for now: djs-rs moving to `ed25519-dalek` 3.0 (Dependabot's PR #5), which still
+  leaves 4.1.3 under `davey` and puts two `curve25519-dalek` versions in the tree.
+
 ---
 
 ## Defaults chosen by Claude (reviewable)
@@ -6027,12 +6040,22 @@ garbage (±1.0 for a frame). Measured with the listeners' side decoded by libopu
   `benches/vs-node`, whose `djs-rs` dependency is a bare path since C-141 (it is never
   published). All ten packed and built from their archives (2026-11-22).
 
+### C-144 — The voice gap check runs again where it sees a gap (C-133)
+- `volume_changes_pauses_and_seeks_make_no_click` failed on a macOS runner again, with 69 ms
+  between two packets (main, 2026-11-29); a limit above that no longer catches the 67 ms of
+  a seek without filler (C-127). The scenario now returns the gap instead of asserting it, and
+  the test runs it up to three times: a gap the player makes is there each time, a stalled
+  runner is not. Every other assertion still fails at once.
+- Rejected: a limit on how far the stream falls behind its 20 ms pace, which ignores a
+  stall the player catches up with but also a real gap it bursts after (`LATE`, 100 ms).
+
 ## Open questions (to ask the owner when relevant)
 
 - **Drop the D-328 advisory ignores when `davey` updates (Phase 10):** once a `davey`
   release depends on openmls 0.9 (or later), update it (ask the owner: openmls 0.9 needs
   MSRV 1.91), re-run the advisory check and remove the ignores from `deny.toml` that no
-  longer apply.
+  longer apply. D-411's RUSTSEC-2026-0620 goes once nothing needs `ed25519-dalek` 2 (ask
+  then about djs-rs's own move to 3.0, Dependabot's PR #5).
 
 - **Bounded channels between the manager and its clusters (Phase 9 findings):** the queues
   of frames to and from each process are unbounded; a process that stops reading while it
