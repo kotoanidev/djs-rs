@@ -3697,6 +3697,14 @@ and why.
 - **PRs (owner):** PR #5 is closed with that reason (its `curve25519-dalek` 5.0.0 is
   affected too); PR #6 (bytes, hyper, zstd) is rebased by Dependabot and merged once green.
 
+### D-412 — The Node comparison's `ws` goes to 8.23 (Dependabot alert #16, 2026-12-06)
+- **Context:** GHSA-37g9-w4hg-h9qr (CVE-2026-140009, high): `ws` before 8.23.0 answers pings
+  with pongs without a bound (memory exhaustion). It is only in `benches/vs-node`'s
+  `package-lock.json`, under `@discordjs/ws` (`^8.17.0`).
+- **Answer (owner):** update the lockfile (`npm update ws --package-lock-only`: 8.22.2 →
+  8.23.1), not dismiss the alert. `docs/VS_NODE.md` was measured with 8.22.2 and is not
+  re-measured for it.
+
 ---
 
 ## Defaults chosen by Claude (reviewable)

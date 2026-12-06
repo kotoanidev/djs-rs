@@ -57,7 +57,8 @@ in CI, the Cloudflare Workers example, both live-tested; measured in `docs/PERFO
 ignored with its reason (D-411), the yanked `pin-project-lite` 0.2.17 updated to 0.2.19; the
 macOS-flaky voice gap check runs again on a gap (C-144).
 Dependabot's PR #6 (bytes, hyper, zstd): rebased onto it, merged once CI is green; PR #5
-(`ed25519-dalek` 3.0) closed (D-411).
+(`ed25519-dalek` 3.0) closed (D-411). Dependabot alert #16 (`ws` in `benches/vs-node`): its lockfile
+updated to 8.23.1 (D-412).
 **Next:** the current plan's items 4–5 below.
 
 ## Phase 11 — done (issue #3: HTTP interactions and wasm32, D-393–D-396)
