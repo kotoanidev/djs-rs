@@ -60,6 +60,10 @@ Dependabot replaced PR #6 by PR #7 (bytes, http, hyper, rustls, zstd), taken on 
 rustls 0.23.48's ring deprecation expected (D-413); PR #5 (`ed25519-dalek` 3.0) closed
 (D-411). Dependabot alert #16 (`ws` in `benches/vs-node`): its lockfile
 updated to 8.23.1 (D-412).
+**Prompt audit, 2026-12-10 (D-414):** `CLAUDE.md` now states the resource guard and the
+stress-test gate next to its commands, searches the decision log instead of reading it end
+to end, gates pushes on every step of the quality gate and lists `djs-voice`; this file's
+headings over finished phases say "all done".
 **Next:** the current plan's items 4–5 below.
 
 ## Phase 11 — done (issue #3: HTTP interactions and wasm32, D-393–D-396)
@@ -192,7 +196,7 @@ Before plan item 5 (the README), in stages (D-393):
 - Reference checkouts (git-ignored `.reference/`): discord-api-docs, discord-api-types,
   discord.js v14 — re-clone with `git clone --depth 1` if missing (discord.js: `--branch v14`).
 
-## In progress
+## Phases 2–3 steps — all done
 - Phase 2, step 2 (bitflags) ✅ 2026-11-10: `Permissions` + all 13 integer flag types via the
   internal `int_flags!` macro (`macros.rs`, also used by `Intents`); `tests/flags.rs` checks
   every type against independently computed values. Component flags (unfurled media item,
@@ -421,7 +425,7 @@ reserved), D-143 (order below). One commit per step:
    P-core/E-core placement; pinned, the `Client` flood shows no regression and the gateway
    flood +1.5–3 % shard CPU (C-072, `docs/PERFORMANCE.md` "A/B against the start of Phase 4").
 
-## Next step — Phase 5 (`djs-cache`, ROADMAP)
+## Phase 5 steps (`djs-cache`) — all done
 Decided 2026-11-12: D-016 (pluggable, DashMap default), D-081 (own compact cached types),
 D-151 (reads return `Arc<T>`), D-152 (minimal defaults: guilds, channels, roles, current
 user), D-153 (updates return the previous state), D-154 (order below), D-155–D-159 (step 1 API), D-160–D-163 (step 2 API). One commit per step:
@@ -471,7 +475,7 @@ user), D-153 (updates return the previous state), D-154 (order below), D-155–D
       `Shards::Count(1)` — since D-146 it had called the real Get Gateway Bot and hung.
    e. ✅ Phase 5 marked done (ROADMAP, PROGRESS).
 
-## Next step — Phase 6 (`djs-builders`, ROADMAP)
+## Phase 6 steps (`djs-builders`) — all done
 Decided 2026-11-12: D-178 (builders consume `self`), D-179 (validation in `build()` →
 `Result`), D-180 (`build_unchecked()`), D-181 (order: embeds → commands → components),
 D-182 (`ValidationError` enum, first violation), D-183 (limits count code points after
@@ -520,7 +524,7 @@ labels only; rows of text inputs rejected). Steps:
    `validate_components` on huge V2 lists; repeated `custom_id`s / option values found with a
    fingerprinted stack set (−35–43 %, no allocation).
 
-## Next step — Phase 7 (small standalone crates, ROADMAP)
+## Phase 7 steps (small standalone crates) — all done
 Decided 2026-11-12: D-208 (order: `djs-formatters`, then `djs-collection`; `djs-util` only
 as needed), D-209 (`Collection` on `indexmap`, insertion order), D-210 (`Collection` API:
 discord.js names where they fit + Rust traits; no `each`/`reduce`/`some`/`every`), D-211
@@ -554,7 +558,7 @@ discord.js names where they fit + Rust traits; no `each`/`reduce`/`some`/`every`
       (now `extract_if`, 1.7× faster).
 3. ✅ `djs-util`: stays an empty placeholder until two or more crates need a helper (D-218).
 
-## Next step — Phase 8 (`djs-rs` full high-level client, ROADMAP)
+## Phases 8–10 steps — all done
 Decided 2026-11-12: D-219 (order: events → structures + managers → interactions →
 collectors → partials / intents → examples), D-220 (methods are extension traits on the
 `djs-model` types taking `&ctx`), D-221 (one payload with the previous state), D-222
@@ -941,6 +945,8 @@ fields with `Deref` to `new`). Steps:
    task only routes Opus): 200 speakers lose nothing and the bot's audio stays on time even
    at 800 (from 400 on, the mock's bursts outgrow the socket's buffer). D-375: the
    read-ahead stays 1 s. **Phase 10 is done.**
+
+## Standing notes
 
 > **Heavy runs (D-257, D-259–D-262):** the owner's laptop hard-froze on 2026-11-13 under
 > assistant load. Every cargo build/test/bench/stress test goes through

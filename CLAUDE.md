@@ -1,6 +1,6 @@
 # CLAUDE.md — instructions for AI assistants working on djs-rs
 
-This file is loaded automatically by Claude Code. **Read it fully before doing anything.**
+This file is loaded automatically by Claude Code.
 
 ## What this project is
 
@@ -14,7 +14,9 @@ writing Discord bots in Rust, designed for **maximum performance** and **maximum
 ## Start-of-session checklist (mandatory)
 
 1. Read [`PROGRESS.md`](PROGRESS.md) — the current state and the **exact next step**.
-2. Read [`docs/DECISIONS.md`](docs/DECISIONS.md) — every decision made so far. They are binding.
+2. Look up the [`docs/DECISIONS.md`](docs/DECISIONS.md) entries that bear on the next step
+   (search its `D-NNN` / `C-NNN` headings and the "Open questions" section). Every decision is
+   binding; the log is long, so search it rather than reading it end to end.
 3. Skim [`ROADMAP.md`](ROADMAP.md) to see where the next step sits in the bigger picture.
 4. Run `git status` and `git log --oneline -10`; if there is uncommitted work, it is from an
    interrupted session — inspect it, finish or discard it **after asking the user**.
@@ -45,7 +47,7 @@ The owner wants work to survive even if an assistant session ends abruptly (usag
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/):
   `feat(rest): add global rate limiter`, `docs(model): document Snowflake layout`, etc.
 - Before committing code, run the local quality gate (see "Commands"). Do not push code that
-  fails `fmt`, `clippy` or tests. If something must be pushed in a broken state to avoid losing
+  fails any step of the gate. If something must be pushed in a broken state to avoid losing
   it, say so explicitly in the commit message (`wip:` prefix) and in `PROGRESS.md`.
 
 ### 3. Benchmark and stress-test every completed stage (D-041)
@@ -81,8 +83,8 @@ from scratch**. Never copy or translate code or doc text verbatim. Acknowledgeme
   prefer borrowing / zero-copy deserialization where it is sound and measurable.
 - Every optimization claim must be backed by a benchmark (benchmarks live in each crate's
   `benches/`). Do not trade correctness or API clarity for unmeasured speed.
-- Keep struct sizes in mind for cached types; add `static_assertions`-style size tests for
-  hot types once they exist (ask before adding the dependency).
+- Keep struct sizes in mind for cached and hot types; size tests are plain `assert!`s on
+  `size_of` in `#[cfg(test)]` modules (e.g. `crates/djs-model/src/id.rs`), no extra dependency.
 
 ### Documentation ("max documentation")
 
@@ -119,6 +121,7 @@ crates/
   djs-collection/     Collection type (≈ @discordjs/collection)
   djs-formatters/     markdown/mention/timestamp formatters (≈ @discordjs/formatters)
   djs-util/           shared utilities (≈ @discordjs/util)
+  djs-voice/          voice: calls, audio tracks, end-to-end encryption/DAVE (≈ @discordjs/voice)
 book/                 the guide (mdBook, D-377); its listings are examples of book/code (D-378)
 docs/
   DECISIONS.md        decision log (binding)
@@ -140,6 +143,10 @@ mdbook build book                                          # the guide (cargo in
 ```
 
 Local quality gate before every code commit: `fmt` → `clippy` → `test` → `doc`.
+
+Every assistant `cargo` build, clippy, test, bench and stress test runs through the resource
+guard `.reference/tools/safe.sh` (git-ignored; D-257, D-259–D-262). Stress tests run only
+after the owner agrees, one at a time with a cool-down between them (D-258).
 
 ## Toolchain
 

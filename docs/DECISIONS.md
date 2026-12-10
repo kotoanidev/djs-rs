@@ -3716,6 +3716,21 @@ and why.
 - Rejected: aws-lc-rs as the default (reverses D-027; a C toolchain/cmake on some
   platforms, larger builds); holding rustls at 0.23.46 (misses its future fixes).
 
+### D-414 — The agent instructions follow the decision log again (prompt audit, 2026-12-10)
+- **Context:** an audit of `CLAUDE.md` and `PROGRESS.md` found that `CLAUDE.md` lists bare
+  `cargo` commands while D-257–D-262 route every assistant run through the resource guard and
+  D-258 gates stress tests on the owner; that its session checklist reads the whole decision
+  log (6,154 lines, ~420 KB) every session; that its crate list misses `djs-voice` and its
+  size-test note still waits for hot types that exist; and that `PROGRESS.md` keeps
+  "In progress" / "Next step — Phase 5–8" headings over finished phases.
+- **Answer (owner):** (1) `CLAUDE.md` states the guard rule and the stress-test gate next to
+  its commands; (2) the session checklist searches `docs/DECISIONS.md` for the entries that
+  bear on the next step instead of reading it end to end — every decision stays binding;
+  (3) no push of code that fails any step of the quality gate, `doc` included; (4) the stale
+  facts are fixed and the "Read it fully before doing anything" line goes.
+- Rejected: keeping the end-to-end read of the log; leaving the guard rule only in this log
+  and `PROGRESS.md`.
+
 ---
 
 ## Defaults chosen by Claude (reviewable)
